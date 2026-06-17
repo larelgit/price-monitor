@@ -1,0 +1,72 @@
+name: price-monitor
+
+# Run the monitor on a daily schedule, on demand, and once on every push so a
+# fresh clone proves itself immediately.
+on:
+  schedule:
+    - cron: "0 8 * * *" # every day at 08:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# Stop two runs (e.g. a push + the daily cron) racing each other on git push.
+concurrency:
+  group: price-monitor
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Prove the test suite is green before we trust a real run.
+  # ---------------------------------------------------------------------------
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest
+
+  # ---------------------------------------------------------------------------
+  # Scrape prices, record history, notify on drops, and commit the CSV back.
+  # ---------------------------------------------------------------------------
+  monitor:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # required so the job can push the updated CSV
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run price monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
+
+      - name: Commit updated price history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/price_history.csv; then
+            echo "No price changes to commit."
+          else
+            git add data/price_history.csv
+            git commit -m "chore: update price history [skip ci]"
+            git push
+          fi
