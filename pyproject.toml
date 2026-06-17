@@ -1,0 +1,12 @@
+# Minimal project metadata + pytest configuration.
+# The app is run directly (python main.py); this file exists mainly to give
+# pytest a clean, declarative config.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    # beautifulsoup4 4.12 passes a long-deprecated lxml option; harmless and
+    # outside our control. Ignore just this one so our own warnings still show.
+    "ignore:The 'strip_cdata' option:DeprecationWarning",
+]
