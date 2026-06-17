@@ -185,19 +185,6 @@ does everything for you:
   `data/price_history.csv` back to the repo as `github-actions[bot]` (only when
   it actually changed, and with `[skip ci]` so it doesn't loop).
 
-### Add your two secrets
-
-In your repo: **Settings → Secrets and variables → Actions → New repository
-secret**, and add:
-
-| Secret name          | Value                          |
-| -------------------- | ------------------------------ |
-| `TELEGRAM_BOT_TOKEN` | your bot token from @BotFather |
-| `TELEGRAM_CHAT_ID`   | your chat id                   |
-
-The job needs `permissions: contents: write` to push the CSV; that's already
-declared in the workflow.
-
 ---
 
 ## Configuration
