@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# price-monitor configuration
+#
+# `settings`  – global HTTP politeness + storage options (all optional).
+# `products`  – the list of products to track. Each product needs:
+#                 name          : human-readable label (used in alerts + CSV)
+#                 site          : adapter id (books_toscrape | scrapingcourse)
+#                 url           : the product detail page to scrape
+#                 target_price  : optional; alert if price falls at/below this
+#
+# Only sandbox sites built for scraping are used here — see the README's
+# "Legal / ethics" section before pointing this at a real shop.
+# ---------------------------------------------------------------------------
+
+settings:
+  csv_path: data/price_history.csv
+  request_delay_seconds: 1.0   # polite pause between requests
+  timeout_seconds: 15
+  # user_agent: "..."          # override the default browser UA if you wish
+
+products:
+  # --- books.toscrape.com (GBP) ------------------------------------------
+  - name: "A Light in the Attic"
+    site: books_toscrape
+    url: "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html"
+    target_price: 45.00
+
+  - name: "Tipping the Velvet"
+    site: books_toscrape
+    url: "https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html"
+
+  - name: "Sharp Objects"
+    site: books_toscrape
+    url: "https://books.toscrape.com/catalogue/sharp-objects_997/index.html"
+    target_price: 40.00
+
+  # --- scrapingcourse.com/ecommerce (USD) --------------------------------
+  - name: "Abominable Hoodie"
+    site: scrapingcourse
+    url: "https://www.scrapingcourse.com/ecommerce/product/abominable-hoodie/"
+    target_price: 60.00
+
+  - name: "Adrienne Trek Jacket"
+    site: scrapingcourse
+    url: "https://www.scrapingcourse.com/ecommerce/product/adrienne-trek-jacket/"
