@@ -129,3 +129,8 @@ timestamp,product_name,site,url,price,currency
 2026-07-09T09:12:04+00:00,Sharp Objects,books_toscrape,https://books.toscrape.com/catalogue/sharp-objects_997/index.html,47.82,GBP
 2026-07-09T09:12:06+00:00,Abominable Hoodie,scrapingcourse,https://www.scrapingcourse.com/ecommerce/product/abominable-hoodie/,69.00,USD
 2026-07-09T09:12:07+00:00,Adrienne Trek Jacket,scrapingcourse,https://www.scrapingcourse.com/ecommerce/product/adrienne-trek-jacket/,57.00,USD
+2026-07-10T09:01:15+00:00,A Light in the Attic,books_toscrape,https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html,51.77,GBP
+2026-07-10T09:01:16+00:00,Tipping the Velvet,books_toscrape,https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html,53.74,GBP
+2026-07-10T09:01:17+00:00,Sharp Objects,books_toscrape,https://books.toscrape.com/catalogue/sharp-objects_997/index.html,47.82,GBP
+2026-07-10T09:01:19+00:00,Abominable Hoodie,scrapingcourse,https://www.scrapingcourse.com/ecommerce/product/abominable-hoodie/,69.00,USD
+2026-07-10T09:01:20+00:00,Adrienne Trek Jacket,scrapingcourse,https://www.scrapingcourse.com/ecommerce/product/adrienne-trek-jacket/,57.00,USD
